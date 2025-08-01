@@ -1,0 +1,75 @@
+.NavbarItems {
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  background: radial-gradient(circle, rgba(50, 2, 64, 1) 25%, rgba(76, 9, 121, 1) 65%, rgba(47, 6, 69, 1) 100%);
+  width: 95%;
+  height: 90px;
+  border-radius: 13px;
+  margin: 20px 20px 40px 20px; /* ✅ reemplaza por esto */
+  z-index: 9000;
+}
+
+
+.logo {
+  color: white;
+  font-size: 2rem;
+  white-space: nowrap;
+  flex-shrink: 0; /* No se encoge */
+  margin-right: 30px;
+}
+
+.nav-menu {
+  display: flex;
+  flex: 1; /* Ocupa todo el espacio restante */
+  justify-content: space-between; /* Espaciado automático entre ítems */
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  z-index: 1000 !important;
+}
+
+
+
+.nav-links {
+  flex: 1 1 auto; /* Permite que se adapten al espacio */
+  text-align: center;
+  white-space: nowrap;
+  padding: 0 10px;
+}
+.nav-links a {
+    font-size: 1.2rem;
+    text-decoration: none;
+    color: white;
+    padding: 0.7rem 2rem;
+    white-space: nowrap;
+}
+
+
+
+
+
+.nav-links:hover {
+  background-color: #893AF0;
+  border-radius: 4px;
+  transition: all 0.3s ease-in-out;
+  transform: scale(1.1);
+  color: white;
+}
+
+
+.nav-button {
+  font-size: 1.2rem !important;
+  font-weight: normal;
+  color: white !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0.7rem 2rem !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+

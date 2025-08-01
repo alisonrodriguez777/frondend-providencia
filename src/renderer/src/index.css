@@ -1,0 +1,11 @@
+body{
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(26, 67, 117, 1) 13%, rgba(38, 109, 135, 1) 50%, rgba(34, 108, 120, 1) 80%);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+}
+

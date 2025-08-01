@@ -1,0 +1,63 @@
+.pacientes-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.form-container {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+.form-row .mb-3 {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pacientes-table {
+  margin-top: 20px;
+}
+
+.pacientes-table th {
+  background-color: #343a40;
+  color: white;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+  }
+  
+  .form-row .mb-3 {
+    width: 100%;
+    padding-right: 0;
+    padding-left: 0;
+  }
+  
+  .form-buttons {
+    justify-content: center;
+  }
+  
+  .actions-cell {
+    display: flex;
+    justify-content: center;
+  }
+}

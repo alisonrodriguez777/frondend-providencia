@@ -1,0 +1,28 @@
+.formulario {
+   /* mínimo toda la pantalla */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
+
+@media (min-width: 1200px) {
+  .formulario {
+    padding: 2rem 5rem;
+  }
+}
+/* RegistroTerapia.module.css */
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.recording-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: red;
+  margin-right: 8px;
+  animation: blink 1s infinite;
+}
