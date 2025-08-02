@@ -54,15 +54,15 @@ export default function Navbar() {
               <Dropdown.Item onClick={() => handleTableSelect('tablaSesiones')}>
                 Tabla de sesiones
               </Dropdown.Item>
-              <Dropdown.Item onClick={() => handleTableSelect('reportes')}>
-                Reportes
-              </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>
         </li>
 
-
-
+        <li className='nav-links'>
+          <Link to='/reportes'>
+            <i className='fa-solid fa-right-to-bracket'></i> Reportes
+          </Link>
+        </li>
 
         <li className='nav-links'>
           <a href='/' onClick={handleCerrarSesion}>

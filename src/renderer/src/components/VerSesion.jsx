@@ -493,7 +493,7 @@ const VerSesion = ({ open, onClose, sesion }) => {
               }}>
                 <Typography variant="h6" sx={{ display: 'flex', alignItems: 'center' }}>
                   <NotesIcon sx={{ color: theme.palette.secondary.main, mr: 1 }} />
-                  Diagnóstico
+                  Posible diagnóstico
                 </Typography>
                 <Box>
                   <Tooltip title="Copiar diagnóstico">
@@ -581,7 +581,6 @@ const VerSesion = ({ open, onClose, sesion }) => {
         </DialogActions>
       </Dialog>
 
-      {/* Preview de archivos */}
       {renderPreview()}
     </>
   );

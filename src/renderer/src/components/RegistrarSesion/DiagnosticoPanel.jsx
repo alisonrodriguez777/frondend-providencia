@@ -59,7 +59,7 @@ const DiagnosticoPanel = ({
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <MdOutlinePsychology size={28} color="#3f51b5" />
         <Typography variant="h6" component="span">
-          Resultado del Diagnóstico
+          Resultado del posible diagnostico
         </Typography>
       </DialogTitle>
 
