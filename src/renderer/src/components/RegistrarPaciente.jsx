@@ -79,31 +79,41 @@ const FormularioPaciente = () => {
     const newErrors = {};
     const today = new Date().toISOString().split('T')[0];
 
-    // Validación de campos obligatorios
     Object.keys(formData).forEach((key) => {
       if (!formData[key] && key !== 'grado' && key !== 'nivel' && key !== 'unidadEducativa') {
         newErrors[key] = 'Este campo es obligatorio';
       }
     });
 
-    // Validación de campos escolares si estudia
     if (estudia) {
       if (!formData.grado) newErrors.grado = 'Este campo es obligatorio';
       if (!formData.nivel) newErrors.nivel = 'Este campo es obligatorio';
       if (!formData.unidadEducativa) newErrors.unidadEducativa = 'Este campo es obligatorio';
     }
 
-    // Validación de fecha de nacimiento no futura
-    if (formData.fechaNacimiento && !validateDateNotFuture(formData.fechaNacimiento)) {
-      newErrors.fechaNacimiento = 'La fecha de nacimiento no puede ser futura';
+    if (formData.fechaNacimiento) {
+      if (!validateDateNotFuture(formData.fechaNacimiento)) {
+        newErrors.fechaNacimiento = 'La fecha de nacimiento no puede ser futura';
+      } else {
+        const birthDate = new Date(formData.fechaNacimiento);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+          age--;
+        }
+
+        if (age > 18) {
+          newErrors.fechaNacimiento = 'No se permiten mayores de 18 años';
+        }
+      }
     }
 
-    // Validación de fecha de ingreso no futura
     if (formData.fechaIngreso && !validateDateNotFuture(formData.fechaIngreso)) {
       newErrors.fechaIngreso = 'La fecha de ingreso no puede ser futura';
     }
 
-    // Validación adicional: fecha de ingreso no puede ser anterior a fecha de nacimiento
     if (formData.fechaNacimiento && formData.fechaIngreso &&
       new Date(formData.fechaIngreso) < new Date(formData.fechaNacimiento)) {
       newErrors.fechaIngreso = 'La fecha de ingreso no puede ser anterior a la fecha de nacimiento';
@@ -112,9 +122,6 @@ const FormularioPaciente = () => {
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
-
-
-  // En tu archivo FormularioPaciente.jsx
 
   const uploadAntecedentes = async (pacienteId) => {
     setUploading(true);
@@ -125,8 +132,6 @@ const FormularioPaciente = () => {
       for (const [index, file] of archivosAntecedentes.entries()) {
         const formData = new FormData();
         formData.append('archivo', file);
-        // 👇 CAMBIO CLAVE 1: Añadir el ID del paciente al FormData
-        // El nombre 'id_paciente' debe coincidir con el esperado en FastAPI: id_paciente = Form(...)
         formData.append('id_paciente', pacienteId);
 
         const xhr = new XMLHttpRequest();
@@ -142,7 +147,6 @@ const FormularioPaciente = () => {
             }
           };
 
-          // 👇 CAMBIO CLAVE 2: Usar la URL base sin parámetros de consulta
           xhr.open('POST', `${ANTECEDENTES_URL}/`, true);
 
           xhr.onload = () => {
@@ -152,7 +156,6 @@ const FormularioPaciente = () => {
               resolve();
             } else {
               uploadResults.push({ name: file.name, success: false });
-              // Usamos xhr.responseText para obtener el detalle del error desde FastAPI
               reject(new Error(`Error al subir ${file.name}: ${xhr.responseText}`));
             }
           };
@@ -160,14 +163,13 @@ const FormularioPaciente = () => {
             uploadResults.push({ name: file.name, success: false });
             reject(new Error('Error de conexión. Revisa si el servidor está activo y la configuración de CORS.'));
           };
-          xhr.send(formData); // formData ahora contiene el archivo Y el id_paciente
+          xhr.send(formData);
         });
       }
 
       return true;
     } catch (error) {
       console.error('Error al subir antecedentes:', error);
-      // ... (el resto de tu manejo de errores) ...
       return false;
     } finally {
       setUploading(false);
@@ -282,7 +284,6 @@ const FormularioPaciente = () => {
     newFiles.splice(index, 1);
     setArchivosAntecedentes(newFiles);
 
-    // Eliminar también el progreso de ese archivo si existe
     const fileName = archivosAntecedentes[index].name;
     setUploadProgress(prev => {
       const newProgress = { ...prev };

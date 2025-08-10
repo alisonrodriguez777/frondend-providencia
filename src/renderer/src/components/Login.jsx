@@ -128,7 +128,7 @@ const Login = () => {
         if ((data.rol || 'usuario') === 'Administrador') {
           navigate('/admin');
         } else {
-          navigate('/Home');
+          navigate('/tablaPacientes');
         }
         return;
       } else {
@@ -151,7 +151,7 @@ const Login = () => {
           username: staticUser.username,
           rol: staticUser.rol
         }));
-        navigate('/Home');
+        navigate('/tablaPacientes');
       } else {
         setPinError(true);
       }
