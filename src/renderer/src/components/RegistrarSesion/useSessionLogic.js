@@ -139,12 +139,11 @@ export const useSessionLogic = () => {
       setEstadoDiagnostico('Generando y guardando sesión...');
       setMostrarDiagnostico(true);
 
-      // const fechaActual = new Date().toISOString().split('T')[0];
-      const fechaActual = new Date().toLocaleDateString('es-CL', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      }).split('/').reverse().join('-');
+
+
+      const now = new Date();
+      const fechaActual = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
       const sesionData = {
         id_paciente: pacienteSeleccionado.id,
         fecha: fechaActual,
