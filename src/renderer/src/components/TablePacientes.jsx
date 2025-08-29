@@ -245,7 +245,7 @@ export default function PacientesTable() {
     } finally {
       setUploading(false);
     }
-  }; 
+  };
 
   const handleEditSubmit = async (e) => {
     e.preventDefault();
@@ -387,6 +387,46 @@ export default function PacientesTable() {
       </Box>
     );
   }
+
+  const archivarPaciente = async () => {
+    if (!currentPaciente) return;
+
+    try {
+      setUploading(true); // si estás usando uploading como en handleEditSubmit
+
+      const response = await fetch(`${PACIENTES_URL}${currentPaciente.id}/archivar`, {
+        method: 'PATCH', // solo actualizamos parcialmente
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ activo: false }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Error al archivar el paciente');
+      }
+
+      const updatedPaciente = await response.json();
+      setSnackbar({
+        open: true,
+        message: `Paciente ${updatedPaciente.nombre} archivado correctamente`,
+        severity: 'success',
+      });
+
+      // Actualizar estado local o recargar lista
+      fetchData(); // si tienes función para refrescar lista de pacientes
+      setEditModalOpen(false);
+    } catch (error) {
+      console.error('Error archivando paciente:', error);
+      setSnackbar({
+        open: true,
+        message: 'Error al archivar el paciente',
+        severity: 'error',
+      });
+    } finally {
+      setUploading(false);
+    }
+  };
 
   return (
     <>
@@ -671,10 +711,19 @@ export default function PacientesTable() {
             </form>
           )}
         </DialogContent>
-        <DialogActions>
+        <DialogActions sx={{ display: 'flex', justifyContent: 'space-between' }}>
+          <Button
+            onClick={archivarPaciente}
+            color="warning"
+            variant='contained'
+            disabled={uploading}
+          >
+            Archivar
+          </Button>
           <Button
             onClick={() => setEditModalOpen(false)}
             color="error"
+            variant='contained'
             disabled={uploading}
           >
             Cancelar

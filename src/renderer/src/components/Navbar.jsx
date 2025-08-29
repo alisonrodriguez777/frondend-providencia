@@ -38,6 +38,9 @@ export default function Navbar() {
               <Dropdown.Item onClick={() => handleTableSelect('tablaPacientes')}>
                 Tabla de pacientes
               </Dropdown.Item>
+              <Dropdown.Item onClick={() => handleTableSelect('archivados')}>
+                Archivados
+              </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>
         </li>
