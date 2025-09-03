@@ -10,6 +10,7 @@ import TableSesiones from './components/TableSesiones'
 import AdminUsuarios from './components/AdminUsuarios'
 import GeneradorReporte from './components/GeneradorReporte'
 import TableArchivados from './components/TableArchivados'
+import Dataset from './components/Dataset'
 const AppRoutes = () => {
   return (
     <BrowserRouter>
@@ -23,6 +24,7 @@ const AppRoutes = () => {
         <Route path="/admin" element={<AdminUsuarios/>}></Route>
         <Route path="/reportes" element={<GeneradorReporte/>}></Route>
         <Route path="/archivados" element={<TableArchivados/>}></Route>
+        <Route path="/dataset" element={<Dataset/>}></Route>
 
 
 

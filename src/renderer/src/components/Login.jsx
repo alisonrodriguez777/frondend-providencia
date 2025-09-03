@@ -121,6 +121,7 @@ const Login = () => {
         localStorage.setItem('auth', JSON.stringify({
           isAuthenticated: true,
           username: data.username || username,
+          nombre: data.nombre || "",
           rol: data.rol || 'usuario' // Por defecto asumimos 'user' si no viene rol
         }));
 
@@ -142,6 +143,7 @@ const Login = () => {
         localStorage.setItem('auth', JSON.stringify({
           isAuthenticated: true,
           username: staticAdmin.username,
+          nombre: "adminnistrador",
           rol: staticAdmin.rol
         }));
         navigate('/admin');
@@ -149,6 +151,7 @@ const Login = () => {
         localStorage.setItem('auth', JSON.stringify({
           isAuthenticated: true,
           username: staticUser.username,
+          nombre: "usuario",
           rol: staticUser.rol
         }));
         navigate('/tablaPacientes');

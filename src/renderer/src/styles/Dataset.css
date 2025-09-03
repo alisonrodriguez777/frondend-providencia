@@ -1,0 +1,20 @@
+.dataset-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* más arriba */
+  padding: 40px 20px;
+}
+
+.dataset-card {
+  width: 100%;
+  max-width: 800px;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15) !important;
+  background-color: #fff;
+}
+
+.dataset-title {
+  text-align: center;
+  font-weight: 600 !important;
+  color: #333;
+}
