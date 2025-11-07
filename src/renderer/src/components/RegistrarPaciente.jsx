@@ -307,7 +307,7 @@ const FormularioPaciente = () => {
       <div>
         <Navbar />
         <Box
-          maxWidth="1400px"
+          maxWidth="1100px"
           mx="auto"
           px={4}
           p={2}

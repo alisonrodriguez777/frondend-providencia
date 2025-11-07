@@ -192,10 +192,10 @@ export default function ArchivadosTable() {
                           startIcon={<CheckCircle />}
                           onClick={() => handleDesarchivarClick(paciente)}
                           sx={{
-                            backgroundColor: '#ffa726',
+                            backgroundColor: '#dfc221ff',
                             color: 'white',
                             '&:hover': {
-                              backgroundColor: '#ff9800',
+                              backgroundColor: '#c6ad20ff',
                             },
                             fontWeight: 'medium',
                             textTransform: 'none'
@@ -219,7 +219,7 @@ export default function ArchivadosTable() {
           maxWidth="sm"
           fullWidth
         >
-          <DialogTitle sx={{ fontWeight: 'bold', color: '#ffa726' }}>
+          <DialogTitle sx={{ fontWeight: 'bold', color: '#1858b8ff' }}>
             <CheckCircle sx={{ mr: 1, verticalAlign: 'middle' }} />
             Confirmar Desarchivado
           </DialogTitle>
@@ -247,9 +247,9 @@ export default function ArchivadosTable() {
               onClick={handleDesarchivarConfirm} 
               variant="contained"
               sx={{
-                backgroundColor: '#ffa726',
+                backgroundColor: '#dfc221ff',
                 '&:hover': {
-                  backgroundColor: '#ff9800',
+                  backgroundColor: '#dfc221ff',
                 },
                 textTransform: 'none',
                 fontWeight: 'medium'

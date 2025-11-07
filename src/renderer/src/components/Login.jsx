@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LogoSalud from "../assets/LogoSalud.png";
+import LogoProvidencia from "../assets/logo_providencia.png";
 import '../styles/Login.css';
 import {
   Box,
@@ -35,7 +36,7 @@ const StyledLogo = styled('div')(({ theme }) => ({
   height: 150,
   borderRadius: '50%',
   background: '#fff',
-  backgroundImage: `url(${LogoSalud})`,
+  backgroundImage: `url(${LogoProvidencia})`,
   backgroundSize: 'cover',
   backgroundPosition: 'center',
 }));
@@ -179,7 +180,7 @@ const Login = () => {
               <StyledLogo />
             </StyledLogoContainer>
 
-            <Typography component="h1" variant="h5" align="center" fontFamily={'sans-serif'}>
+            <Typography component="h1" variant="h5" align="center" fontFamily={'monospace'}>
               LOGIN
             </Typography>
 

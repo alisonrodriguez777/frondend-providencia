@@ -2,12 +2,16 @@
   display: flex;
   align-items: center;
   padding: 0 30px;
-  background: radial-gradient(circle, rgba(50, 2, 64, 1) 25%, rgba(76, 9, 121, 1) 65%, rgba(47, 6, 69, 1) 100%);
+  /*background: radial-gradient(circle, rgba(220, 235, 255, 1) 25%, rgba(190, 215, 255, 1) 65%, rgba(160, 190, 245, 1) 100%);*/
+  
   width: 95%;
   height: 90px;
   border-radius: 13px;
   margin: 20px 20px 40px 20px;
   z-index: 9000;
+  border-style: solid;
+  border-color: #dbd3d3;
+  
 }
 
 .logo {
@@ -16,6 +20,8 @@
   white-space: nowrap;
   flex-shrink: 0;
   margin-right: 20px;
+  margin-bottom: 0;
+
 }
 
 /* Contenedor principal del navbar */
@@ -55,7 +61,7 @@
 }
 
 .nav-links:hover {
-  background-color: #893AF0;
+  background-color: rgb(75, 142, 190);
   border-radius: 4px;
   transition: all 0.3s ease-in-out;
   transform: scale(1.01);
@@ -87,7 +93,8 @@
 
 
 .user-button {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  background-color: rgb(75, 142, 190) !important ;
+  
   color: #fff !important;
   border: 2px solid rgba(255, 255, 255, 0.3) !important;
   border-radius: 12px !important;
@@ -120,7 +127,7 @@
 }
 
 .user-button:hover {
-  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%) !important;
+  
   transform: translateY(-3px) scale(1.05);
   box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
   border-color: rgba(255, 255, 255, 0.5) !important;
@@ -199,10 +206,13 @@
   font-weight: 600 !important;
   padding: 12px 20px !important;
   border-radius: 8px !important;
-  
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
-  
 }
 
+.logout-item:active {
+  background-color: #3a3a3a !important; /* gris oscuro más suave */
+  outline: none !important; /* quita borde azul */
+  box-shadow: none !important; /* evita resaltado azul en algunos navegadores */
+}

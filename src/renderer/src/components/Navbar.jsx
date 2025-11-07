@@ -4,6 +4,11 @@ import { Dropdown } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useNavigate } from 'react-router-dom';
 import { FaUser } from "react-icons/fa";
+import { IoIosLogOut } from "react-icons/io";
+
+
+//import logoProvindecia from "../assets/logo_providencia.png"
+import logoProvindecia from "../assets/logo_providencia_white.png"
 
 
 export default function Navbar() {
@@ -31,7 +36,7 @@ export default function Navbar() {
   return (
     <nav className='NavbarItems'>
       <h1 className='logo'>
-        Clinica Providencia <i className='fa fa-flask'></i>
+        <img src={logoProvindecia} style={{width: '80px', height: '70px'}}></img>La Providencia 
       </h1>
 
       <div className="navbar-content">
@@ -84,7 +89,7 @@ export default function Navbar() {
                   Generar Reporte
                 </Dropdown.Item>
                 <Dropdown.Item onClick={() => handleTableSelect('dataset')}>
-                  Dataset
+                  Cargar Información
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>
@@ -113,7 +118,8 @@ export default function Navbar() {
               </Dropdown.Toggle>
               <Dropdown.Menu variant='dark' className="user-dropdown-menu">
                 <Dropdown.Item onClick={handleCerrarSesion} className="logout-item">
-                  <i className="fas fa-sign-out-alt"></i> Cerrar Sesión
+                  <IoIosLogOut style={{width: '26px', height: '26px'}} />
+                    Cerrar Sesión
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>

@@ -714,7 +714,7 @@ export default function PacientesTable() {
         <DialogActions sx={{ display: 'flex', justifyContent: 'space-between' }}>
           <Button
             onClick={archivarPaciente}
-            color="warning"
+            style={{backgroundColor: '#dfc221ff'}}
             variant='contained'
             disabled={uploading}
           >

@@ -268,7 +268,7 @@ const VerSesion = ({ open, onClose, sesion }) => {
         }}
       >
         <DialogTitle sx={{
-          backgroundColor: theme.palette.secondary.main,
+          backgroundColor: theme.palette.primary.light,
           color: 'white',
           display: 'flex',
           alignItems: 'center',
@@ -289,7 +289,7 @@ const VerSesion = ({ open, onClose, sesion }) => {
           }}>
             <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
               <Avatar sx={{
-                bgcolor: theme.palette.secondary.main,
+                bgcolor: theme.palette.primary.light,
                 width: 56,
                 height: 56,
                 mr: 2
@@ -309,7 +309,7 @@ const VerSesion = ({ open, onClose, sesion }) => {
             <Card variant="outlined" sx={{ mb: 2 }}>
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                  <SchoolIcon sx={{ color: theme.palette.secondary.main, mr: 1 }} />
+                  <SchoolIcon sx={{ color: theme.palette.primary.light, mr: 1 }} />
                   <Typography variant="subtitle">Unidad Educativa</Typography>
                 </Box>
                 <Typography>
@@ -321,7 +321,7 @@ const VerSesion = ({ open, onClose, sesion }) => {
             <Card variant="outlined" sx={{ mb: 2 }}>
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                  <NoteIcon sx={{ color: theme.palette.secondary.main, mr: 1 }} />
+                  <NoteIcon sx={{ color: theme.palette.primary.light, mr: 1 }} />
                   <Typography variant="subtitle1">Motivo de Ingreso</Typography>
                 </Box>
                 <Typography>
@@ -350,7 +350,7 @@ const VerSesion = ({ open, onClose, sesion }) => {
                   mb: 2,
                   flexShrink: 0
                 }}>
-                  <NoteIcon sx={{ color: theme.palette.secondary.main, mr: 1 }} />
+                  <NoteIcon sx={{ color: theme.palette.primary.light, mr: 1 }} />
                   <Typography variant="subtitle1">Antecedentes Médicos</Typography>
                 </Box>
 
@@ -463,7 +463,7 @@ const VerSesion = ({ open, onClose, sesion }) => {
             overflowY: 'auto'
           }}>
             <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
-              <CalendarIcon sx={{ color: theme.palette.secondary.main, mr: 1, fontSize: 32 }} />
+              <CalendarIcon sx={{ color: theme.palette.primary.light, mr: 1, fontSize: 32 }} />
               <Typography variant="h6">
                 {new Date(sesion.fecha + 'T00:00:00').toLocaleDateString('es-ES', {
                   weekday: 'long',
@@ -476,7 +476,7 @@ const VerSesion = ({ open, onClose, sesion }) => {
 
             <Paper elevation={2} sx={{ p: 2, mb: 3 }}>
               <Typography variant="h6" gutterBottom sx={{ display: 'flex', alignItems: 'center' }}>
-                <NotesIcon sx={{ color: theme.palette.secondary.main, mr: 1 }} />
+                <NotesIcon sx={{ color: theme.palette.primary.light, mr: 1 }} />
                 Detalle de la Sesión
               </Typography>
               <Divider sx={{ my: 1 }} />
@@ -492,7 +492,7 @@ const VerSesion = ({ open, onClose, sesion }) => {
                 mb: 1
               }}>
                 <Typography variant="h6" sx={{ display: 'flex', alignItems: 'center' }}>
-                  <NotesIcon sx={{ color: theme.palette.secondary.main, mr: 1 }} />
+                  <NotesIcon sx={{ color: theme.palette.primary.light, mr: 1 }} />
                   Posible diagnóstico
                 </Typography>
                 <Box>
@@ -543,7 +543,7 @@ const VerSesion = ({ open, onClose, sesion }) => {
             overflowY: 'auto'
           }}>
             <Typography variant="h6" gutterBottom sx={{ display: 'flex', alignItems: 'center' }}>
-              <NotesIcon sx={{ color: theme.palette.secondary.main, mr: 1 }} />
+              <NotesIcon sx={{ color: theme.palette.primary.light, mr: 1 }} />
               Notas de la Sesión
             </Typography>
             <Divider sx={{ my: 2 }} />
@@ -573,7 +573,7 @@ const VerSesion = ({ open, onClose, sesion }) => {
           <Button
             onClick={onClose}
             variant="contained"
-            color="primary"
+            color="success"
             sx={{ borderRadius: 2 }}
           >
             Cerrar
